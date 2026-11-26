@@ -7,19 +7,15 @@ local function commandOpts(nargs, desc)
     }
 end
 
-local function is_valid_url(str)
-
-    return true
- end
-
+-- using 'vim.cmd.Ex()' to update the view of list of files find better way to do it
 vim.api.nvim_create_user_command(
     'GitInit', function(opts)
         local success, _ = pcall(vim.cmd, 'Git init | Git add .')
         if not success then return end
 
         local remoteURL = opts.args
-        if remoteURL ~= "" and is_valid_url(remoteURL) then
-            vim.fn.system('git remote add origin' .. remoteURL)
+        if remoteURL ~= "" then
+            vim.fn.system('git remote add origin ' .. remoteURL)
         end
         vim.cmd.Ex()
     end,
